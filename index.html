@@ -1,0 +1,103 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Kanban Board</title>
+
+    <!-- Connect CSS file -->
+    <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <h1>My Kanban Board</h1>
+
+        <form class="task-form">
+
+            <input type="text" placeholder="Enter a task">
+
+            <select>
+                <option>Low</option>
+                <option>Medium</option>
+                <option>High</option>
+            </select>
+
+            <button type="button">Add Task</button>
+
+        </form>
+    </header>
+
+
+    <!-- Kanban Board -->
+    <main class="board">
+
+        <!-- To Do Column -->
+        <section class="column">
+
+            <h2>To Do <span>(2)</span></h2>
+
+            <article class="task-card">
+                <h3>Create Homepage</h3>
+                <span class="priority-high">High</span>
+                <p>Due: 15 Dec 2026</p>
+            </article>
+
+            <article class="task-card">
+                <h3>Design Login Page</h3>
+                <span class="priority-medium">Medium</span>
+                <p>Due: 17 Dec 2026</p>
+            </article>
+
+        </section>
+
+
+        <!-- In Progress Column -->
+        <section class="column">
+
+            <h2>In Progress <span>(2)</span></h2>
+
+            <article class="task-card">
+                <h3>Build Navigation Bar</h3>
+                <span class="priority-high">High</span>
+                <p>Due: 18 Dec 2026</p>
+            </article>
+
+            <article class="task-card">
+                <h3>Style Buttons</h3>
+                <span class="priority-low">Low</span>
+                <p>Due: 19 Dec 2026</p>
+            </article>
+
+        </section>
+
+
+        <!-- Done Column -->
+        <section class="column">
+
+            <h2>Done <span>(2)</span></h2>
+
+            <article class="task-card">
+                <h3>Create HTML Structure</h3>
+                <span class="priority-low">Low</span>
+                <p>Due: 10 Dec 2026</p>
+            </article>
+
+            <article class="task-card">
+                <h3>Setup Project</h3>
+                <span class="priority-medium">Medium</span>
+                <p>Due: 11 Dec 2026</p>
+            </article>
+
+        </section>
+
+    </main>
+
+</body>
+</html>
