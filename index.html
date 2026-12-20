@@ -16,74 +16,54 @@
     <header>
         <h1>My Kanban Board</h1>
 
-        <form class="task-form">
+        <form class="task-form" id="taskForm">
 
-            <input type="text" placeholder="Enter a task">
+            <input
+                type="text"
+                id="taskTitle"
+                placeholder="Enter a task"
+            >
 
-            <select>
-                <option>Low</option>
-                <option>Medium</option>
-                <option>High</option>
+            <select id="taskPriority">
+                <option value="Low">Low</option>
+                <option value="Medium">Medium</option>
+                <option value="High">High</option>
             </select>
 
-            <input type="date" aria-label="Due date">
+            <input
+                type="date"
+                id="taskDate"
+                aria-label="Due date"
+            >
 
-            <button type="button">Add Task</button>
+            <button type="submit">Add Task</button>
 
         </form>
     </header>
 
-    <main class="board">
+    <main class="board" id="board">
 
-        <section class="column">
-            <h2>To Do <span>(2)</span></h2>
+        <section class="column" data-status="todo">
+            <h2>To Do <span id="todoCount">(0)</span></h2>
 
-            <article class="task-card">
-                <h3>Create Homepage</h3>
-                <span class="priority-high">High</span>
-                <p>Due: 15 Dec 2026</p>
-            </article>
-
-            <article class="task-card">
-                <h3>Design Login Page</h3>
-                <span class="priority-medium">Medium</span>
-                <p>Due: 17 Dec 2026</p>
-            </article>
+            <div class="task-list"></div>
         </section>
 
-        <section class="column">
-            <h2>In Progress <span>(2)</span></h2>
+        <section class="column" data-status="doing">
+            <h2>In Progress <span id="doingCount">(0)</span></h2>
 
-            <article class="task-card">
-                <h3>Build Navigation Bar</h3>
-                <span class="priority-high">High</span>
-                <p>Due: 18 Dec 2026</p>
-            </article>
-
-            <article class="task-card">
-                <h3>Style Buttons</h3>
-                <span class="priority-low">Low</span>
-                <p>Due: 19 Dec 2026</p>
-            </article>
+            <div class="task-list"></div>
         </section>
 
-        <section class="column">
-            <h2>Done <span>(2)</span></h2>
+        <section class="column" data-status="done">
+            <h2>Done <span id="doneCount">(0)</span></h2>
 
-            <article class="task-card">
-                <h3>Create HTML Structure</h3>
-                <span class="priority-low">Low</span>
-                <p>Due: 10 Dec 2026</p>
-            </article>
-
-            <article class="task-card">
-                <h3>Setup Project</h3>
-                <span class="priority-medium">Medium</span>
-                <p>Due: 11 Dec 2026</p>
-            </article>
+            <div class="task-list"></div>
         </section>
 
     </main>
+
+    <script src="script.js"></script>
 
 </body>
 </html>

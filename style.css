@@ -187,3 +187,38 @@ button:hover {
         font-size: 24px;
     }
 }
+
+/* Week 2 - Task Actions */
+
+.task-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.task-actions button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.task-actions button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.task-actions button:hover:not(:disabled) {
+    opacity: 0.8;
+}
+
+.task-actions button:last-child {
+    background-color: #e74c3c;
+    color: white;
+}
+
+.task-card h3 {
+    cursor: pointer;
+}
