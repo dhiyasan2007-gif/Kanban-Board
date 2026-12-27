@@ -22,6 +22,7 @@
                 type="text"
                 id="taskTitle"
                 placeholder="Enter a task"
+                required
             >
 
             <select id="taskPriority">
@@ -39,26 +40,69 @@
             <button type="submit">Add Task</button>
 
         </form>
+
     </header>
+
+    <!-- Week 3: Search and Import Controls -->
+
+    <section class="board-controls">
+
+        <input
+            type="search"
+            id="searchInput"
+            placeholder="Search tasks by title..."
+            aria-label="Search tasks"
+        >
+
+        <button type="button" id="importTasksBtn">
+            Import Sample Tasks
+        </button>
+
+        <button type="button" id="clearBoardBtn">
+            Clear Board
+        </button>
+
+        <select id="priorityFilter" aria-label="Filter by priority">
+            <option value="all">All Priorities</option>
+            <option value="Low">Low Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="High">High Priority</option>
+        </select>
+
+    </section>
+
+    <!-- Loading and Error Messages -->
+
+    <p id="loadingMessage" aria-live="polite"></p>
+
+    <p id="errorMessage" role="alert"></p>
+
+    <!-- Kanban Board -->
 
     <main class="board" id="board">
 
         <section class="column" data-status="todo">
+
             <h2>To Do <span id="todoCount">(0)</span></h2>
 
             <div class="task-list"></div>
+
         </section>
 
         <section class="column" data-status="doing">
+
             <h2>In Progress <span id="doingCount">(0)</span></h2>
 
             <div class="task-list"></div>
+
         </section>
 
         <section class="column" data-status="done">
+
             <h2>Done <span id="doneCount">(0)</span></h2>
 
             <div class="task-list"></div>
+
         </section>
 
     </main>
@@ -66,4 +110,5 @@
     <script src="script.js"></script>
 
 </body>
+
 </html>

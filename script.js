@@ -1,77 +1,116 @@
 
-// 1. Store all tasks in an array
+// 1. Store all tasks in LocalStorage
 
-let tasks = [
-    {
-        id: 1,
-        title: "Create Homepage",
-        priority: "High",
-        dueDate: "2026-12-25",
-        status: "todo"
-    },
-    {
-        id: 2,
-        title: "Design Login Page",
-        priority: "Medium",
-        dueDate: "2026-12-27",
-        status: "todo"
-    },
-    {
-        id: 3,
-        title: "Build Navigation Bar",
-        priority: "High",
-        dueDate: "2026-12-28",
-        status: "doing"
-    },
-    {
-        id: 4,
-        title: "Style Buttons",
-        priority: "Low",
-        dueDate: "2026-12-29",
-        status: "doing"
-    },
-    {
-        id: 5,
-        title: "Create HTML Structure",
-        priority: "Low",
-        dueDate: "2026-12-20",
-        status: "done"
-    },
-    {
-        id: 6,
-        title: "Setup Project",
-        priority: "Medium",
-        dueDate: "2026-12-21",
-        status: "done"
+let tasks = [];
+
+function loadTasks() {
+
+    try {
+
+        const savedTasks = localStorage.getItem("kanbanTasks");
+
+        tasks = savedTasks ? JSON.parse(savedTasks) : [];
+
+        if (!Array.isArray(tasks)) {
+            tasks = [];
+        }
+
+    } catch (error) {
+
+        console.error("Error loading tasks:", error);
+
+        tasks = [];
+
     }
-];
 
-// 2. Get HTML elements
+}
+
+// 2. Save tasks to LocalStorage
+
+function saveTasks() {
+
+    try {
+
+        localStorage.setItem(
+            "kanbanTasks",
+            JSON.stringify(tasks)
+        );
+
+    } catch (error) {
+
+        console.error("Error saving tasks:", error);
+
+        alert("Unable to save tasks. Please check browser storage.");
+
+    }
+
+}
+
+// 3. Get HTML elements
 
 const form = document.getElementById("taskForm");
+
 const titleInput = document.getElementById("taskTitle");
+
 const priorityInput = document.getElementById("taskPriority");
+
 const dateInput = document.getElementById("taskDate");
 
 const board = document.getElementById("board");
 
+const searchInput = document.getElementById("searchInput");
+
+const importTasksBtn = document.getElementById("importTasksBtn");
+
+const loadingMessage = document.getElementById("loadingMessage");
+
+const errorMessage = document.getElementById("errorMessage");
+
+const clearBoardBtn = document.getElementById("clearBoardBtn");
+
+const priorityFilter = document.getElementById("priorityFilter");
+
 const statuses = ["todo", "doing", "done"];
 
-// 3. Render function
+// 4. Render function
 
 function render() {
 
     const columns = document.querySelectorAll(".column");
 
-    // Clear all columns before rendering
+    // Clear all columns
 
     columns.forEach(column => {
+
         column.querySelector(".task-list").innerHTML = "";
+
     });
 
-    // Display tasks in their matching columns
+    // Get search and priority filter values
 
-    tasks.forEach(task => {
+    const searchText = searchInput.value.toLowerCase().trim();
+
+    const selectedPriority = priorityFilter.value;
+
+    // Filter tasks without changing original saved data
+
+    const filteredTasks = tasks.filter(task => {
+
+        const matchesSearch = task.title
+            .toLowerCase()
+            .includes(searchText);
+
+        const matchesPriority =
+            selectedPriority === "all" ||
+            task.priority === selectedPriority;
+
+        return matchesSearch && matchesPriority;
+
+    });
+
+    // Display matching tasks
+
+    filteredTasks.forEach(task => {
 
         const column = document.querySelector(
             `.column[data-status="${task.status}"]`
@@ -82,11 +121,15 @@ function render() {
         const taskList = column.querySelector(".task-list");
 
         const card = document.createElement("article");
+
         card.className = "task-card";
+
         card.dataset.id = task.id;
 
         const heading = document.createElement("h3");
+
         heading.textContent = task.title;
+
         heading.title = "Double-click to edit task";
 
         const priority = document.createElement("span");
@@ -105,35 +148,49 @@ function render() {
         // Action buttons
 
         const actions = document.createElement("div");
+
         actions.className = "task-actions";
 
         const leftButton = document.createElement("button");
 
         leftButton.type = "button";
+
         leftButton.textContent = "← Move Left";
+
         leftButton.dataset.action = "left";
+
         leftButton.dataset.id = task.id;
 
         if (task.status === "todo") {
+
             leftButton.disabled = true;
+
         }
 
         const rightButton = document.createElement("button");
 
         rightButton.type = "button";
+
         rightButton.textContent = "Move Right →";
+
         rightButton.dataset.action = "right";
+
         rightButton.dataset.id = task.id;
 
         if (task.status === "done") {
+
             rightButton.disabled = true;
+
         }
 
         const deleteButton = document.createElement("button");
 
         deleteButton.type = "button";
+
         deleteButton.textContent = "Delete";
+
         deleteButton.dataset.action = "delete";
+
         deleteButton.dataset.id = task.id;
 
         actions.append(
@@ -153,7 +210,7 @@ function render() {
 
     });
 
-    // 4. Update column counts
+    // Update column counts using all tasks
 
     statuses.forEach(status => {
 
@@ -169,7 +226,7 @@ function render() {
 
 }
 
-// 5. Add new task using form submit
+// 5. Add new task
 
 form.addEventListener("submit", function(event) {
 
@@ -177,15 +234,15 @@ form.addEventListener("submit", function(event) {
 
     const title = titleInput.value.trim();
 
-    // Reject empty titles
-
     if (title === "") {
-        alert("Please enter a task title!");
-        titleInput.focus();
-        return;
-    }
 
-    // Create new task object
+        alert("Please enter a task title!");
+
+        titleInput.focus();
+
+        return;
+
+    }
 
     const newTask = {
 
@@ -201,21 +258,19 @@ form.addEventListener("submit", function(event) {
 
     };
 
-    // Add task to array
-
     tasks.push(newTask);
 
-    // Clear form
+    // Save changes
+
+    saveTasks();
 
     form.reset();
-
-    // Update board
 
     render();
 
 });
 
-// 6. Event delegation for move and delete buttons
+// 6. Move and Delete tasks
 
 board.addEventListener("click", function(event) {
 
@@ -227,15 +282,13 @@ board.addEventListener("click", function(event) {
 
     const action = button.dataset.action;
 
-    // Find selected task
-
     const task = tasks.find(
         task => task.id === taskId
     );
 
     if (!task) return;
 
-    // Move task left
+    // Move left
 
     if (action === "left") {
 
@@ -249,7 +302,7 @@ board.addEventListener("click", function(event) {
 
     }
 
-    // Move task right
+    // Move right
 
     else if (action === "right") {
 
@@ -263,7 +316,7 @@ board.addEventListener("click", function(event) {
 
     }
 
-    // Delete task after confirmation
+    // Delete task
 
     else if (action === "delete") {
 
@@ -279,13 +332,13 @@ board.addEventListener("click", function(event) {
 
     }
 
-    // Refresh board
+    saveTasks();
 
     render();
 
 });
 
-// 7. Optional stretch goal: Edit task title
+// 7. Edit task title
 
 board.addEventListener("dblclick", function(event) {
 
@@ -311,17 +364,145 @@ board.addEventListener("dblclick", function(event) {
     if (newTitle === null) return;
 
     if (newTitle.trim() === "") {
+
         alert("Task title cannot be empty!");
+
         return;
+
     }
 
     task.title = newTitle.trim();
+
+    saveTasks();
 
     render();
 
 });
 
-// 8. Initial render
+// 8. Search tasks live
+
+searchInput.addEventListener("input", function() {
+
+    render();
+
+});
+
+// 9. Filter tasks by priority
+
+priorityFilter.addEventListener("change", function() {
+
+    render();
+
+});
+
+// 10. Import sample tasks from public API
+
+importTasksBtn.addEventListener("click", async function() {
+
+    // Clear previous error
+
+    errorMessage.textContent = "";
+
+    // Show loading message
+
+    loadingMessage.textContent = "Importing...";
+
+    importTasksBtn.disabled = true;
+
+    try {
+
+        const response = await fetch(
+            "https://jsonplaceholder.typicode.com/todos?_limit=5"
+        );
+
+        if (!response.ok) {
+
+            throw new Error("Failed to fetch sample tasks.");
+
+        }
+
+        const apiTasks = await response.json();
+
+        if (!Array.isArray(apiTasks) || apiTasks.length === 0) {
+
+            throw new Error("No sample tasks received.");
+
+        }
+
+        // Convert API data into our task format
+
+        const importedTasks = apiTasks.map(item => ({
+
+            id: Date.now() + Math.random(),
+
+            title: item.title,
+
+            priority: "Medium",
+
+            dueDate: "",
+
+            status: item.completed ? "done" : "todo"
+
+        }));
+
+        // Add imported tasks to existing tasks
+
+        tasks.push(...importedTasks);
+
+        saveTasks();
+
+        render();
+
+        loadingMessage.textContent = "5 sample tasks imported successfully!";
+
+    } catch (error) {
+
+        console.error("Import error:", error);
+
+        errorMessage.textContent =
+            "Unable to import tasks. Please check your internet connection and try again.";
+
+    } finally {
+
+        // Hide loading state
+
+        if (errorMessage.textContent) {
+
+            loadingMessage.textContent = "";
+
+        }
+
+        importTasksBtn.disabled = false;
+
+    }
+
+});
+
+// 11. Clear Board (Optional Stretch Goal)
+
+clearBoardBtn.addEventListener("click", function() {
+
+    const confirmed = confirm(
+        "Are you sure you want to clear the entire board?"
+    );
+
+    if (!confirmed) return;
+
+    tasks = [];
+
+    saveTasks();
+
+    render();
+
+    errorMessage.textContent = "";
+
+    loadingMessage.textContent = "Board cleared successfully!";
+
+});
+
+// 12. Initial page load
+
+loadTasks();
 
 render();
 
